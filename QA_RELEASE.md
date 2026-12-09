@@ -1,3 +1,7 @@
+# Historical demo QA record — superseded by real-document release
+
+This file records the November demo release, not current production verification. Current testing and maintenance instructions are in README.md and the REM real-document QA workflow.
+
 # REM Program Builder — Modernized dependency release QA
 
 Date: November 23, 2026 (America/Phoenix). Owner/Maintainer: Ahmed Alhamadah.

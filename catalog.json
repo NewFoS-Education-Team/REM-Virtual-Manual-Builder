@@ -325,9 +325,9 @@
       "moduleId": "review",
       "title": "Application review and scoring workbook",
       "description": "Score applications and prepare the matching handoff.",
-      "fileName": "Application_Review_and_Scoring_Workbook.xlsx",
+      "fileName": "Application Review & Scoring Workbook.xlsx",
       "format": "XLSX",
-      "packagePath": "03 Selection/Application review/Application_Review_and_Scoring_Workbook.xlsx",
+      "packagePath": "03 Selection/Linked Excel workbooks/Application Review & Scoring Workbook.xlsx",
       "available": true,
       "presets": {
         "full": true,
@@ -344,9 +344,9 @@
       "moduleId": "matching",
       "title": "Matching and offer tracker",
       "description": "Track mentor matching, offers and decisions.",
-      "fileName": "Student_Project_Matching_and_Offer_Tracker.xlsx",
+      "fileName": "Student-Project Matching & Offer Tracker.xlsx",
       "format": "XLSX",
-      "packagePath": "03 Selection/Student–project matching/Student_Project_Matching_and_Offer_Tracker.xlsx",
+      "packagePath": "03 Selection/Linked Excel workbooks/Student-Project Matching & Offer Tracker.xlsx",
       "available": true,
       "presets": {
         "full": true,

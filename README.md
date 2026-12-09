@@ -1,41 +1,58 @@
-# NewFoS REM Program Builder — Modern public demonstration
+# NewFoS REM Virtual Manual Builder — maintenance guide
 
-**Project Owner and Maintainer: Ahmed Alhamadah**
+A static, browser-based toolkit builder. The catalog includes 31 resources, 28 program modules (including modules without files), seven phases, and Full REM, Summer Only, Research Placement and Custom selections. The original 2026–27 example activities, hours, branding, acknowledgments and optional suggested dependency links are retained.
 
-This repository hosts the responsive, sample-only REM Program Builder. It retains NewFoS styling and the seven-section, 28-component catalog with **31 fictional document samples** (not official source documents). The public site is built from one self-contained `index.html` plus `catalog.json` for inspection.
+## Local preview
 
-## Using the builder
+Extract the entire distribution. Open a terminal in the folder containing `index.html` and run:
 
-1. Open `index.html` or visit the repository's GitHub Pages site if Pages is enabled.
-2. Choose Full REM (**31**), Summer Only (**25**), Research Placement (**16**) or Custom (**0** initially).
-3. Under **Keep related files together**, leave **Protect dependencies** checked (default) to maintain suggested companion-file links; uncheck it to add or remove any file independently.
-4. Search, browse by phase, expand a component and select files. A prerequisite shows **Protected — required by** while a selected file depends on it. A linked file added in protected mode automatically adds any missing prerequisites. To remove a prerequisite, first remove the files that use it or uncheck the protection control.
-5. Review the selected files and their canonical ZIP paths; save/resume drafts in the same browser; view example slides; download a valid-format, fictional DOCX/XLSX/PDF sample ZIP.
+```
+python -m http.server 8765 --bind 127.0.0.1
+```
 
-## Dependency map
+Open `http://127.0.0.1:8765/`. Keep the terminal open. HTTPS or localhost is required for the SHA-256 integrity check. Opening index.html directly from disk is not a supported download path.
 
-The nine `dependsOn` relationships are listed in `catalog.json` and explained in the interface. They are **suggested workflow/sequence relationships for the demonstration**, not owner-approved mandatory dependencies and **not a verified dependency audit of source-document internals**. The selection/scoring-to-matching handoff is based on the known cross-workbook process; all other links should be checked with the program owner before official release. The rules are configurable without changing file IDs or preset membership.
+## Files and downloads
 
-When protection is **ON**, the UI automatically adds missing prerequisites, blocks removing any prerequisite still needed by a selected file, and validates the package before downloading. When **OFF**, file selections are unrestricted. Incomplete suggested links are disclosed rather than silently repaired. The state is saved in browser drafts and restored; older drafts are migrated to protected mode safely.
+- `index.html`: interface, embedded catalog and resource manifest, selection validation, checksum verification, ZIP generation and historical program slides.
+- `catalog.json`: machine-readable catalog for maintenance and independent QA.
+- `resource_manifest.json`: stable resource IDs mapped to local resource files, ZIP paths, byte lengths, checksums and publication status.
+- `resources/`: exact approved or internally reviewed resource bytes. Physical storage uses stable IDs; ZIP filenames are user-facing names.
+- `tests/`: automated ZIP and browser regression tests.
+- `.github/workflows/rem-real-qa.yml`: proposed regression workflow for pushes, pull requests, manual dispatch and weekly repository checks. No test ZIPs are uploaded.
 
-## Public-demo boundary and approvals
+The browser checks actual resource bytes against the expected manifest before returning a ZIP. No synthetic document fallback is used. An unavailable or changed file fails the entire download with an error. No Google Apps Script account or Drive access is required for this static download path. The older Apps Script deployment is independent; it has not been updated by this package.
 
-- All downloads are **synthetic demo files**, clearly marked `SAMPLE ONLY`. **No actual agreement, financial worksheet, participant data, staff material, or restricted source file has been published**.
-- The three repeated offer-letter/bootcamp/calendar source files are not separate selectable items.
-- Four red/orange checklist additions remain excluded from this release.
-- The 2027 ERN conference guidance is event-specific, **not** an official calendar or reusable deadline list. Dates, compensation details, consent language, agreements, the mentor syllabus, and financial materials require owner review before any real-file distribution.
-- Google Apps Script, real Drive sources, distribution permissions, and non-Chromium physical devices are not part of this public-demo verification.
+## Linked Excel workbooks
 
-## Tests
+Both workbooks are stored under `03 Selection/Linked Excel workbooks/` with their original expected filenames whenever selected. Each can still download separately with dependency protection disabled. The optional suggested rule for the matching workbook adds the scoring workbook and its prerequisite guide; the scoring workbook alone does not automatically add the matching workbook. This avoids a cyclic rule. Downloaded files retain the original formula bytes. Extract them fully, open in desktop Microsoft Excel, update trusted workbook links if prompted, and use Data > Workbook Links > Change Source if required. The original documents describe a values-only fallback. No change to scoring or matching formulas is made by the ZIP packaging fix.
 
-This release was verified with 26 groups of real Chromium browser tests and downloadable-file validation, including all 31 sample formats, all four presets/custom, all nine dependency edges, recursive links, on/off overrides, stale drafts, keyboard interaction, and five responsive screen widths.
+## Replacing a resource
 
-The repository's GitHub Actions workflow also runs `node --test tests/*.test.mjs` on push. See `QA_RELEASE.md` for the detailed scope and limitations.
+Use a private working copy. Obtain the owner's approval of the exact replacement. Preserve its resource ID; update the bytes in `resources/`, the manifest size/hash/path and embedded manifest in `index.html`. If catalog metadata changes, update the corresponding embedded catalog and `catalog.json` consistently. Re-run tests. Do not publish confidential originals or assume previous approval covers changed bytes. Recheck workbook references and dates as applicable. Add no extra copies simply to fill modules without approved documents.
 
-Acknowledgements: thanks to Grant Batchelder; recognition of New Frontiers of Sound (NewFoS) and the University of Arizona.
+## Regression verification
 
-© 2026 Ahmed Alhamadah. All rights reserved.
+Requires Node.js 18+ and Python 3. Run:
 
-## Detailed 'See how NewFoS ran it' walkthrough
+```
+node tests/test_downloads.mjs
+node --test tests/catalog.test.mjs tests/dependencies.test.mjs tests/program-walkthrough.test.mjs tests/integration.test.mjs
+```
 
-Restored the pre-redesign Full REM, Summer, and Research Placement stages, plus five topic-by-topic 2026 bootcamp day slides and specific fall/spring activity guidance. Historical student contract: average 35 hr/week during the eight-week summer, and 4 hr/week in fall and spring including seminars. Historical five-day bootcamp: each day had 4.5 hr shared instruction, 3 hr host time and 1 hr lunch. All activities are illustrative and must be reviewed for a future cohort; staff names, personal details and meeting links are not included.
+The test suite checks three presets, every individual resource, each protected individual selection, all 465 unordered two-file pairs, and seven negative cases. It validates actual application JavaScript in Node against the local file bytes and independently verifies ZIPs in Python. Temporary test ZIPs are deleted. The seven negative tests cover empty, unknown, duplicate selection, missing/corrupt resource, missing prerequisite and mismatched preset.
+
+For browser tests, install Playwright and its Chromium and Firefox browsers, then run:
+
+```
+python -m pip install playwright==1.55.0
+python -m playwright install chromium firefox
+python tests/browser_smoke.py --browser chromium
+python tests/browser_smoke.py --browser firefox
+```
+
+Browser smoke tests check actual UI downloads, protection, search, draft recovery, and the full historical example slides. Safari is outside the current acceptance scope. The workflow checks a repository checkout, not the live GitHub Pages URL. Separately test the deployed website from an ordinary user's browser after deployment, including all three presets, a custom selection and the linked workbook folder.
+
+## Publication
+
+Never publish an internal candidate. The publication decision belongs to NewFoS. Once the owner authorizes all resources and the optional dependency rules, prepare a clean release separately and verify it. Only publish the approved distribution files. Retain the confidential source financial workbook privately. Do not put approvals containing personal information, test downloads, or other internal artifacts in a public repository. Use a release commit and retain the prior demo commit for rollback. Enable GitHub Pages from `main` and `/ (root)` or retain the existing working Pages settings. Test the actual Pages URL and any intended Google Sites embedding; successful local tests do not verify the live deployment.

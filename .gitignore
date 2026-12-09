@@ -1,4 +1,7 @@
-private/
-real-source-documents/
-*.env
-.DS_Store
+__pycache__/
+*.pyc
+*.zip
+~$*
+.env
+internal_review/
+public_release/
