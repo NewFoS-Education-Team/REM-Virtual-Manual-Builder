@@ -4,6 +4,16 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { TextEncoder, TextDecoder } from 'node:util';
 import { Blob } from 'node:buffer';
+import { webcrypto, createHash } from 'node:crypto';
+const manifest=JSON.parse(fs.readFileSync(new URL('../resource_manifest.json',import.meta.url),'utf8'));
+async function localFetch(url){
+ const match=/^\.\/resources\/([^/]+)$/.exec(url);
+ assert.ok(match,'unexpected resource URL '+url);
+ const filename=decodeURIComponent(match[1]);
+ assert.ok(Object.values(manifest).some(m=>m.file===filename));
+ const bytes=fs.readFileSync(new URL('../resources/'+encodeURIComponent(filename),import.meta.url));
+ return {ok:true,arrayBuffer:async()=>bytes};
+}
 
 const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const catalog=JSON.parse(fs.readFileSync(new URL('../catalog.json',import.meta.url),'utf8'));
@@ -25,7 +35,7 @@ class El {
  addEventListener(name,cb){(this.listeners[name]??=[]).push(cb)}
  setAttribute(k,v){this[k]=v}
  removeAttribute(k){delete this[k]}
- click(){for(const cb of this.listeners.click||[])cb()}
+ click(){return Promise.all((this.listeners.click||[]).map(cb=>cb()))}
  change(){for(const cb of this.listeners.change||[])cb({target:this})}
  input(){for(const cb of this.listeners.input||[])cb()}
  focus(){}scrollIntoView(){}
@@ -56,7 +66,7 @@ function app(store=new Map()){
   setItem:(key,value)=>store.set(key,value)
  };
  vm.runInNewContext(script,{document,localStorage,URL:url,TextEncoder,TextDecoder,
-  Uint8Array,DataView,Blob,setTimeout:()=>{},atob:t=>Buffer.from(t,'base64').toString('binary')},
+  Uint8Array,DataView,Blob,crypto:webcrypto,fetch:localFetch,setTimeout:()=>{},atob:t=>Buffer.from(t,'base64').toString('binary')},
   {timeout:3500});
  const el=id=>nodes.get(id);
  const mode=key=>el('modes').children.find(x=>x.id==='mode-'+key);
@@ -154,28 +164,20 @@ test('complete original walkthroughs navigate to last slide',()=>{
   assert.equal(a.el('next-slide').disabled,true,kind);
  }
 });
-test('ZIPs contain correct names, CRCs and readable-format fictional samples',async()=>{
+test('Actual UI downloads contain the exact approved resource bytes',async()=>{
  const a=app();
  for(const [kind,n] of [['full',31],['summer',25],['placement',16]]){
-  a.mode(kind).click();a.el('review').click();a.el('download').click();
-  const blob=a.blobs.at(-1);
-  const zip=unzipStored(new Uint8Array(await blob.arrayBuffer()));
+  a.mode(kind).click();a.el('review').click();const before=a.blobs.length;await a.el('download').click();
+  assert.equal(a.blobs.length,before+1,a.el('download-status').textContent);
+  assert.match(a.files.at(-1).filename,/_Package\.zip$/);
+  const zip=unzipStored(new Uint8Array(await a.blobs.at(-1).arrayBuffer()));
   assert.equal(zip.length,n,kind);
-  const expected=new Set(catalog.assets.filter(asset=>asset.presets[kind]).map(asset=>asset.packagePath));
-  assert.deepEqual(new Set(zip.map(entry=>entry.name)),expected);
+  const expected=new Map(catalog.assets.filter(asset=>asset.presets[kind]).map(asset=>[asset.packagePath,manifest[asset.id]]));
+  assert.deepEqual(new Set(zip.map(entry=>entry.name)),new Set(expected.keys()));
   for(const entry of zip){
-   const bytes=entry.content,name=entry.name;
-   if(name.endsWith('.pdf')){
-    assert.match(new TextDecoder().decode(bytes.subarray(0,8)),/^%PDF-1/);
-    assert.match(new TextDecoder().decode(bytes.subarray(-20)),/%%EOF/);
-   }else {
-    const inner=unzipStored(bytes);
-    const paths=new Set(inner.map(x=>x.name));
-    assert.ok(paths.has('[Content_Types].xml'),name);
-    if(name.endsWith('.docx'))assert.ok(paths.has('word/document.xml'),name);
-    if(name.endsWith('.xlsx'))assert.ok(paths.has('xl/worksheets/sheet1.xml'),name);
-    assert.ok(inner.some(x=>new TextDecoder().decode(x.content).includes('SAMPLE ONLY')),name);
-   }
+   assert.equal(entry.content.length,expected.get(entry.name).bytes,entry.name);
+   assert.equal(createHash('sha256').update(entry.content).digest('hex'),expected.get(entry.name).sha256,entry.name);
   }
+  a.el('review-dialog').close();
  }
 });

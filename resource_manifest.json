@@ -1,0 +1,219 @@
+{
+  "outreach-guide": {
+    "file": "outreach-guide.docx",
+    "sha256": "79737349434aa0728e4eb2c52d1ab51a67a214b3a704abaa421d609080b615ff",
+    "bytes": 47356,
+    "path": "02 Recruitment/Program outreach/Recruitment_and_Outreach_Guide.docx",
+    "approval": "approved for public distribution"
+  },
+  "recruitment-funnel": {
+    "file": "recruitment-funnel.xlsx",
+    "sha256": "06b9172e876c37ec6157e86c9a83ba4d589b36177a7342b7cf15b180d6ebed62",
+    "bytes": 21838,
+    "path": "02 Recruitment/Program outreach/Recruitment_Funnel_Tracker.xlsx",
+    "approval": "approved for public distribution"
+  },
+  "application-spec": {
+    "file": "application-spec.docx",
+    "sha256": "24d31916b647725df1fe83465811ad4b66cca95942cf5f1fdb72857df6af711b",
+    "bytes": 45563,
+    "path": "02 Recruitment/Student application/REM_Application_Master_Spec.docx",
+    "approval": "approved for public distribution"
+  },
+  "eligibility-data": {
+    "file": "eligibility-data.xlsx",
+    "sha256": "f95a26d849e46942d6395bf99f6d10d6abb9aeda8f8c98d775c83358df737538",
+    "bytes": 34617,
+    "path": "02 Recruitment/Student application/Applicant_Eligibility_and_Data_Sheet.xlsx",
+    "approval": "approved for public distribution"
+  },
+  "application-build": {
+    "file": "application-build.xlsx",
+    "sha256": "24b11df352d62911b137b3fd5f4488f3587157310effabe1dfa9678c14672c00",
+    "bytes": 72976,
+    "path": "02 Recruitment/Student application/Application_Build_Template.xlsx",
+    "approval": "approved for public distribution"
+  },
+  "minor-planning": {
+    "file": "minor-planning.docx",
+    "sha256": "15d537ef3374e9d722ab733f20ae380b27e14c15d21fdabf4ad95305a33d63b4",
+    "bytes": 44887,
+    "path": "02 Recruitment/Student application/Minor_Participant_Planning_Guide.docx",
+    "approval": "approved for public distribution"
+  },
+  "selection-guide": {
+    "file": "selection-guide.docx",
+    "sha256": "674d69fa83b25ef776d6032adc300c838350f1af1510da8b51b4b8684565da25",
+    "bytes": 48545,
+    "path": "03 Selection/Application review/Selection_and_Matching_Guide.docx",
+    "approval": "approved for public distribution"
+  },
+  "review-scoring": {
+    "file": "review-scoring.xlsx",
+    "sha256": "d2e3fed8b4703b7a5283d098676c5d7490767c3a17c544f8c7dc7cd3ded96806",
+    "bytes": 419224,
+    "path": "03 Selection/Linked Excel workbooks/Application Review & Scoring Workbook.xlsx",
+    "approval": "approved for public distribution"
+  },
+  "matching-offers": {
+    "file": "matching-offers.xlsx",
+    "sha256": "770f728429e1dbca11123fe60488c765d0e6db17704f8ed9f81e34e8452eefed",
+    "bytes": 329400,
+    "path": "03 Selection/Linked Excel workbooks/Student-Project Matching & Offer Tracker.xlsx",
+    "approval": "approved for public distribution"
+  },
+  "project-readiness": {
+    "file": "project-readiness.docx",
+    "sha256": "ef14f206428fc77b9489b032c4259bfe15b5d1956a3b8f6425a9c91fbaa3f012",
+    "bytes": 40172,
+    "path": "02 Recruitment/Project intake/Project_Readiness_and_Intake.docx",
+    "approval": "approved for public distribution"
+  },
+  "prearrival-access": {
+    "file": "prearrival-access.xlsx",
+    "sha256": "70a948852cb0721ea6996f60259120994a1048fbf869b41a35d4209cd30a2d9c",
+    "bytes": 15731,
+    "path": "04 Before the program/Participant onboarding/Participant_Pre_Arrival_and_Access_Checklist.xlsx",
+    "approval": "approved for public distribution"
+  },
+  "mentor-roles": {
+    "file": "mentor-roles.docx",
+    "sha256": "c7934858b54c9f16ea924be9ded7ba92682dc82cc32f297d0c5dd761422b8d86",
+    "bytes": 39524,
+    "path": "01 Program design/Mentor model/Research_Mentor_Roles_and_Responsibilities_Guide.docx",
+    "approval": "approved for public distribution"
+  },
+  "progress-conversation": {
+    "file": "progress-conversation.docx",
+    "sha256": "f17e898b1e73a17a519a103ef30c5078d58eb03b84dcabb656e09ea0a3e4b0b1",
+    "bytes": 38644,
+    "path": "06 Academic year/Ongoing mentoring/Research_Progress_Conversation_Guide.docx",
+    "approval": "approved for public distribution"
+  },
+  "summer-calendar": {
+    "file": "summer-calendar.xlsx",
+    "sha256": "ab96167b0de21d392c0f3ea03af462d17aa74adcd6d28f56106f0bc67281f666",
+    "bytes": 31140,
+    "path": "04 Before the program/Program logistics/Summer_Program_Master_Calendar.xlsx",
+    "approval": "approved for public distribution"
+  },
+  "bootcamp-guide": {
+    "file": "bootcamp-guide.docx",
+    "sha256": "5f8be05fdcb0f3849277b20dbcd96498fe6cc5d2dd71f4fd2dde38d8d2b14a11",
+    "bytes": 39390,
+    "path": "05 Summer experience/Research bootcamp/Research_Bootcamp_Coordinator_Guide.docx",
+    "approval": "approved for public distribution"
+  },
+  "attendance-tracker": {
+    "file": "attendance-tracker.xlsx",
+    "sha256": "887b6c8418c9ce082b9f4d423c1289a2eaf592687edefcb073d59e7e663f3c41",
+    "bytes": 29287,
+    "path": "05 Summer experience/Cohort meetings/Attendance_and_Participation_Tracker.xlsx",
+    "approval": "approved for public distribution"
+  },
+  "pd-session-planner": {
+    "file": "pd-session-planner.docx",
+    "sha256": "5d2abc56d44d221f25ff15f6c50e4479482cc9c97099d2849d3f6fdff87d0418",
+    "bytes": 39670,
+    "path": "05 Summer experience/Professional development/Professional_Development_Session_Planner.docx",
+    "approval": "approved for public distribution"
+  },
+  "evaluation-plan": {
+    "file": "evaluation-plan.xlsx",
+    "sha256": "5ac0c11a89990439df117c47a56e993f58886661ebbe0f10d0d50cd4bd369d5b",
+    "bytes": 19632,
+    "path": "07 Assessment/Program evaluation/Program_Evaluation_Plan_and_Calendar.xlsx",
+    "approval": "approved for public distribution"
+  },
+  "annual-debrief": {
+    "file": "annual-debrief.docx",
+    "sha256": "bfe0cc01cc120aeaa0be95047c74ecf31a601e576d349d5afcca6bc10b7e5f4c",
+    "bytes": 39248,
+    "path": "07 Assessment/Continuous improvement/Annual_Program_Debrief_Discussion_Guide.docx",
+    "approval": "approved for public distribution"
+  },
+  "change-log": {
+    "file": "change-log.xlsx",
+    "sha256": "83ce344bd4d457d49b2825ba6c39920a8af58bdd74fdb1b35b4c15448836ab16",
+    "bytes": 25361,
+    "path": "07 Assessment/Continuous improvement/Change_Log_and_Next_Cycle_Planning_Template.xlsx",
+    "approval": "approved for public distribution"
+  },
+  "participant-offer-letter": {
+    "file": "participant-offer-letter.docx",
+    "sha256": "130b7a89528920883844ac8b8475fec1684d6d6dee6bb63b8453629aab962201",
+    "bytes": 37553,
+    "path": "03 Selection/Offers & acceptance/REM_Participant_Offer_Letter_Template.docx",
+    "approval": "approved for public distribution"
+  },
+  "sample-bootcamp-schedule": {
+    "file": "sample-bootcamp-schedule.pdf",
+    "sha256": "e362676e291ee9999d55dc52688fe6641663f5c95cb70ebb3ace80c3fc20eed6",
+    "bytes": 44695,
+    "path": "05 Summer experience/Research bootcamp/Sample_Research_Bootcamp_Schedule.pdf",
+    "approval": "approved for public distribution"
+  },
+  "host-agreement": {
+    "file": "host-agreement.docx",
+    "sha256": "99c32cb5eca2cc1fce3276ad4e515a101206bf99f520b253032ea88eba139fec",
+    "bytes": 20857,
+    "path": "04 Before the program/Agreements & contracts/Host_Site_Agreement_NewFoS_REM_2025.docx",
+    "approval": "approved for public distribution"
+  },
+  "student-contract": {
+    "file": "student-contract.docx",
+    "sha256": "d2a7c65648dd7e366550d31cd13fe251f4f4e302522e405dcb2bddbc4a970673",
+    "bytes": 16607,
+    "path": "04 Before the program/Agreements & contracts/NewFoS_REM_Program_Student_Contract.docx",
+    "approval": "approved for public distribution"
+  },
+  "mentor-syllabus": {
+    "file": "mentor-syllabus.docx",
+    "sha256": "124560a6555601473053a9651b395c27e1f6248465ed4553072355c16553ea1c",
+    "bytes": 366284,
+    "path": "04 Before the program/Mentor training/NewFoS_Student_Centered_Leadership_Mentoring_Skills_Syllabus.docx",
+    "approval": "approved for public distribution"
+  },
+  "financial-business": {
+    "file": "financial-business.xlsx",
+    "sha256": "dce3405a91a8d846ba9305e2fec1ae1adaed48200e499ed56bbee3fc4aa00f80",
+    "bytes": 11351,
+    "path": "06 Academic year/Stipends & administration/REM_Financial_and_Business_Document.xlsx",
+    "approval": "approved for public distribution"
+  },
+  "summer-storyboard": {
+    "file": "summer-storyboard.pdf",
+    "sha256": "b25d8f6434c51dab55c926986c20c969bd8cca0d0052f15a7cdd968f90a74925",
+    "bytes": 1060896,
+    "path": "06 Academic year/Research deliverables/Create-Your-Summer-Storyboard.pdf",
+    "approval": "approved for public distribution"
+  },
+  "research-presentation": {
+    "file": "research-presentation.pdf",
+    "sha256": "20bfa01e3bd647171a52258a857083db4667b81a85ad29aefc4910a6e1a211a9",
+    "bytes": 2842156,
+    "path": "06 Academic year/Research deliverables/NewFoS-Research-Presentation-Planner.pdf",
+    "approval": "approved for public distribution"
+  },
+  "ern-abstract": {
+    "file": "ern-abstract.pdf",
+    "sha256": "9b86d2095d710e5a4fbaa3eaf0f3e62ca923ae2372d172339364902bca1371a9",
+    "bytes": 323825,
+    "path": "06 Academic year/Research conference/ERN27_Abstract_Submission_Guidelines_Final.pdf",
+    "approval": "approved for public distribution"
+  },
+  "ern-poster": {
+    "file": "ern-poster.pdf",
+    "sha256": "90c09d203c88e86c11af1b1f4ca9b01a814c493bbe405e6895712eae6d03b97e",
+    "bytes": 85016,
+    "path": "06 Academic year/Research conference/ERN27_Poster_Presentation_Guidelines.pdf",
+    "approval": "approved for public distribution"
+  },
+  "ern-oral": {
+    "file": "ern-oral.pdf",
+    "sha256": "de8420e97a2d7614af6f33e2961d051535e697c19d339f0a2197b0cda82ec5a1",
+    "bytes": 81080,
+    "path": "06 Academic year/Research conference/ERN27_Oral_Presentation_Guidelines.pdf",
+    "approval": "approved for public distribution"
+  }
+}

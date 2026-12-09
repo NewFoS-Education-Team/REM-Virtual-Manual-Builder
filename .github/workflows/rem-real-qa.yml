@@ -1,0 +1,46 @@
+name: REM real-document QA
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 12 * * 1'
+permissions:
+  contents: read
+jobs:
+  downloads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check publication state
+        env:
+          PUBLIC_REPO: ${{ !github.event.repository.private }}
+        run: |
+          python -c "import json,os; b=json.load(open('BUILD_INFO.json')); assert os.environ['PUBLIC_REPO'].lower() != 'true' or b.get('public_approval') is True, 'Internal candidate must not be pushed to a public repository'"
+      - name: Catalog, dependencies, walkthrough and UI logic regression
+        run: node --test tests/catalog.test.mjs tests/dependencies.test.mjs tests/program-walkthrough.test.mjs tests/integration.test.mjs
+      - name: Verify actual ZIP generation and checksums
+        run: node tests/test_downloads.mjs
+  browser:
+    needs: downloads
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python tests/browser_smoke.py --browser ${{ matrix.browser }}
